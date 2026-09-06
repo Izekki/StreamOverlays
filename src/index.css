@@ -1,0 +1,1084 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kosugi+Maru&family=Noto+Serif+JP:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+    font-family: 'Kosugi Maru', 'Inter', sans-serif;
+  }
+}
+
+/* Custom Scrollbar for Chat Boxes */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(247, 243, 250, 0.5);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C4B5FD;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A78BFA;
+}
+
+/* Glass & Pastel Card Styling */
+.rolero-glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid rgba(196, 181, 253, 0.4);
+}
+
+.rolero-card-bg {
+  background-color: #F7F3FA;
+  border: 2.5px solid #C4B5FD;
+}
+
+.pixel-dot-pattern {
+  background-image: radial-gradient(#C4B5FD 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+/* Ocultar scrollbar visualmente pero mantener funcionalidad */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ========================================================
+   ANIMACIÓN SQUASH AND STRETCH DE RIMURU SLIME (2.5s - 60/120 FPS FLUIDO)
+   ======================================================== */
+.rimuru-squash-jump {
+  transform-origin: bottom center !important;
+  animation: rimuruSquashJump 2.5s linear forwards;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes rimuruSquashJump {
+  0% {
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* 1. Anticipación prolongada: Se aplasta contra el piso acumulando tensión elástica */
+  18% {
+    transform: translate3d(0, 0, 0) scale3d(1.34, 0.66, 1);
+    animation-timing-function: cubic-bezier(0.12, 0.8, 0.32, 1);
+  }
+
+  /* 2. Despegue explosivo: Se estira verticalmente con gran impulso hacia arriba */
+  28% {
+    transform: translate3d(0, -45px, 0) scale3d(0.82, 1.28, 1);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.35, 1);
+  }
+
+  /* 3. Ápice / Suspensión: Llega al punto más alto (-76px), flota y se expande en forma de domo */
+  42% {
+    transform: translate3d(0, -76px, 0) scale3d(1.12, 0.90, 1);
+    animation-timing-function: cubic-bezier(0.35, 0, 0.65, 1);
+  }
+
+  /* 4. Transición en el aire: Flotación suave antes de que la gravedad tome el control */
+  50% {
+    transform: translate3d(0, -70px, 0) scale3d(1.04, 0.96, 1);
+    animation-timing-function: cubic-bezier(0.65, 0.05, 0.85, 0.3);
+  }
+
+  /* 5. Caída rápida: Acelera hacia el suelo estirándose por la gravedad */
+  60% {
+    transform: translate3d(0, -18px, 0) scale3d(0.84, 1.24, 1);
+    animation-timing-function: cubic-bezier(0.8, 0.05, 1, 0.5);
+  }
+
+  /* 6. ¡IMPACTO Y GRAN EXPANSIÓN!: Choca contra el piso y se expande horizontalmente de forma espectacular */
+  66% {
+    transform: translate3d(0, 0, 0) scale3d(1.50, 0.50, 1);
+    animation-timing-function: cubic-bezier(0.08, 0.85, 0.2, 1);
+  }
+
+  /* 7. Gran rebote elástico hacia arriba */
+  76% {
+    transform: translate3d(0, -28px, 0) scale3d(0.90, 1.14, 1);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.7, 0.3);
+  }
+
+  /* 8. Segundo impacto con compresión suave */
+  84% {
+    transform: translate3d(0, 0, 0) scale3d(1.18, 0.84, 1);
+    animation-timing-function: cubic-bezier(0.15, 0.8, 0.35, 1);
+  }
+
+  /* 9. Micro-rebote de asentamiento */
+  92% {
+    transform: translate3d(0, -5px, 0) scale3d(0.97, 1.03, 1);
+    animation-timing-function: cubic-bezier(0.3, 0.1, 0.3, 1);
+  }
+
+  /* 10. Reposo neutral */
+  100% {
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+/* Inercia y bamboleo secundario de la máscara de Shizue (Follow-through fluido a 2.5s) */
+.shizue-mask-follow {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: shizueMaskFollowThrough 2.5s linear forwards;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes shizueMaskFollowThrough {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Anticipación: La máscara se comprime hacia abajo con leve inclinación */
+  18% {
+    transform: translate3d(0, 4px, 0) rotate(-1.5deg);
+    animation-timing-function: cubic-bezier(0.12, 0.8, 0.32, 1);
+  }
+
+  /* Despegue: La inercia tira de la máscara hacia abajo */
+  28% {
+    transform: translate3d(0, 7px, 0) rotate(2deg);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.35, 1);
+  }
+
+  /* Ápice: Flotación suave en el aire con balanceo */
+  42% {
+    transform: translate3d(0, -6px, 0) rotate(-3deg);
+    animation-timing-function: cubic-bezier(0.35, 0, 0.65, 1);
+  }
+
+  50% {
+    transform: translate3d(0, -3px, 0) rotate(-1deg);
+    animation-timing-function: cubic-bezier(0.65, 0.05, 0.85, 0.3);
+  }
+
+  /* Caída: La máscara se eleva levemente contra la resistencia del viento */
+  60% {
+    transform: translate3d(0, -1px, 0) rotate(1deg);
+    animation-timing-function: cubic-bezier(0.8, 0.05, 1, 0.5);
+  }
+
+  /* Impacto en el piso: La máscara desciende bruscamente por inercia */
+  66% {
+    transform: translate3d(0, 8px, 0) rotate(4deg);
+    animation-timing-function: cubic-bezier(0.08, 0.85, 0.2, 1);
+  }
+
+  /* Rebote hacia arriba */
+  76% {
+    transform: translate3d(0, -4px, 0) rotate(-2deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.7, 0.3);
+  }
+
+  /* Segundo impacto y acomodo */
+  84% {
+    transform: translate3d(0, 3px, 0) rotate(1.5deg);
+    animation-timing-function: cubic-bezier(0.15, 0.8, 0.35, 1);
+  }
+
+  /* Micro-asentamiento */
+  92% {
+    transform: translate3d(0, -1px, 0) rotate(-0.5deg);
+    animation-timing-function: cubic-bezier(0.3, 0.1, 0.3, 1);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+/* ========================================================
+   SOMBRA DINÁMICA DE CONTACTO EN EL PISO (2.5s - SINCRONIZADA)
+   - En anticipación: Más ancha y densa por la presión del slime
+   - En ascenso y ápice (-76px): Se encoge y suaviza por la altura
+   - En caída y choque (0px): Se expande al máximo con el aplastamiento
+   ======================================================== */
+.rimuru-shadow-jump {
+  animation: rimuruShadowJump 2.5s linear forwards;
+  will-change: transform, opacity;
+  transform-origin: center center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes rimuruShadowJump {
+  0% {
+    transform: scale3d(1, 1, 1);
+    opacity: 0.74;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* 1. Anticipación: El slime se aplasta contra el piso -> Sombra más ancha e intensa */
+  18% {
+    transform: scale3d(1.36, 1.25, 1);
+    opacity: 0.90;
+    animation-timing-function: cubic-bezier(0.12, 0.8, 0.32, 1);
+  }
+
+  /* 2. Despegue vertical veloz: Sube a -45px -> Sombra se reduce rápidamente */
+  28% {
+    transform: scale3d(0.68, 0.65, 1);
+    opacity: 0.42;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.35, 1);
+  }
+
+  /* 3. Ápice / Punto más alto (-76px): Sombra en su punto MÁS PEQUEÑO y suave */
+  42% {
+    transform: scale3d(0.48, 0.45, 1);
+    opacity: 0.22;
+    animation-timing-function: cubic-bezier(0.35, 0, 0.65, 1);
+  }
+
+  /* 4. Transición en el aire: Flotando en el ápice */
+  50% {
+    transform: scale3d(0.54, 0.50, 1);
+    opacity: 0.28;
+    animation-timing-function: cubic-bezier(0.65, 0.05, 0.85, 0.3);
+  }
+
+  /* 5. Caída rápida: Acelerando hacia el suelo -> Sombra crece y se oscurece */
+  60% {
+    transform: scale3d(0.92, 0.90, 1);
+    opacity: 0.62;
+    animation-timing-function: cubic-bezier(0.8, 0.05, 1, 0.5);
+  }
+
+  /* 6. ¡IMPACTO Y GRAN EXPANSIÓN!: Choca contra el piso -> Sombra MÁXIMA y bien marcada */
+  66% {
+    transform: scale3d(1.55, 1.35, 1);
+    opacity: 0.95;
+    animation-timing-function: cubic-bezier(0.08, 0.85, 0.2, 1);
+  }
+
+  /* 7. Gran rebote hacia arriba (-28px): Sombra se encoge */
+  76% {
+    transform: scale3d(0.78, 0.75, 1);
+    opacity: 0.48;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.7, 0.3);
+  }
+
+  /* 8. Segundo impacto: Acomodo suave */
+  84% {
+    transform: scale3d(1.18, 1.10, 1);
+    opacity: 0.80;
+    animation-timing-function: cubic-bezier(0.15, 0.8, 0.35, 1);
+  }
+
+  /* 9. Micro-asentamiento */
+  92% {
+    transform: scale3d(0.96, 0.95, 1);
+    opacity: 0.68;
+    animation-timing-function: cubic-bezier(0.3, 0.1, 0.3, 1);
+  }
+
+  /* 10. Reposo neutral */
+  100% {
+    transform: scale3d(1, 1, 1);
+    opacity: 0.74;
+  }
+}
+
+/* ========================================================
+   ANIMACIÓN DE PROTUBERANCIA / ALETA DE SLIME (30 FPS ANIME SLIME PHYSICS - 2.8s)
+   - Cadencia de 30 cuadros por segundo específica para la aleta de slime
+   - Fase de crecimiento ultra-viscosa (0s - 0.95s):
+       * Tensión superficial y ampolla (0% - 6%)
+       * Acumulación y presión líquida (6% - 11%)
+       * Estiramiento viscoso / necking elástico (11% - 20%)
+       * Impacto de overshoot y rebotes de gelatina (20% - 36%)
+   - Fase de saludo viscoso (0.95s - 2.15s):
+       * Doble vaivén con inercia y cojín elástico
+   - Fase de reabsorción líquida (2.15s - 2.8s):
+       * Escurrimiento, ensanchamiento en charco y fusión al cuerpo
+   ======================================================== */
+.rimuru-arm-wave {
+  transform-box: view-box;
+  transform-origin: 60px 82px;
+  animation: rimuruArmGrowAndWave 2.8s cubic-bezier(0.2, 0.8, 0.25, 1) forwards;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes rimuruArmGrowAndWave {
+  /* ================= FASE 1: CRECIMIENTO Y BROTE VISCOSO (0% - 37%) ================= */
+  /* Cuadro 0 (0.00s): Oculto en el cuerpo */
+  0% {
+    transform: scale3d(0, 0, 1) rotate(16deg);
+    opacity: 0;
+  }
+
+  /* Cuadro 1 (0.04s): Tensión superficial - ampolla inicial muy plana */
+  1.5% {
+    transform: scale3d(0.14, 0.04, 1) rotate(15deg);
+    opacity: 0.92;
+  }
+
+  /* Cuadro 2 (0.10s): La burbuja de gelatina empuja hacia afuera */
+  3.5% {
+    transform: scale3d(0.26, 0.09, 1) rotate(14deg);
+    opacity: 1;
+  }
+
+  /* Cuadro 3 (0.15s): Acumulación de masa viscosa */
+  5.5% {
+    transform: scale3d(0.38, 0.17, 1) rotate(12deg);
+  }
+
+  /* Cuadro 4 (0.22s): Presión interna del slime */
+  8.0% {
+    transform: scale3d(0.48, 0.28, 1) rotate(10deg);
+  }
+
+  /* Cuadro 5 (0.29s): Comienza el cuello / estiramiento */
+  10.5% {
+    transform: scale3d(0.52, 0.44, 1) rotate(8deg);
+  }
+
+  /* Cuadro 6 (0.36s): Tirón viscoso vertical (squash horizontal, stretch vertical) */
+  13.0% {
+    transform: scale3d(0.58, 0.68, 1) rotate(6deg);
+  }
+
+  /* Cuadro 7 (0.45s): Estiramiento elástico acelerado */
+  16.0% {
+    transform: scale3d(0.66, 0.98, 1) rotate(3deg);
+  }
+
+  /* Cuadro 8 (0.53s): Máxima elongación viscosa (taffy pull) */
+  19.0% {
+    transform: scale3d(0.74, 1.25, 1) rotate(-1deg);
+  }
+
+  /* Cuadro 9 (0.62s): La base gruesa sube y alcanza la punta */
+  22.0% {
+    transform: scale3d(0.96, 1.28, 1) rotate(-6deg);
+  }
+
+  /* Cuadro 10 (0.70s): Impacto de overshoot: compresión y expansión lateral de gelatina */
+  25.0% {
+    transform: scale3d(1.24, 0.78, 1) rotate(-12deg);
+  }
+
+  /* Cuadro 11 (0.78s): Rebote elástico secundario */
+  28.0% {
+    transform: scale3d(0.88, 1.16, 1) rotate(-6deg);
+  }
+
+  /* Cuadro 12 (0.87s): Amortiguación elástica de retorno */
+  31.0% {
+    transform: scale3d(1.10, 0.92, 1) rotate(2deg);
+  }
+
+  /* Cuadro 13 (0.95s): Pequeña ondulación de reposo */
+  34.0% {
+    transform: scale3d(0.97, 1.03, 1) rotate(-1deg);
+  }
+
+  /* Cuadro 14 (1.02s): Reposo en forma natural extendida */
+  37.0% {
+    transform: scale3d(1, 1, 1) rotate(0deg);
+  }
+
+  /* ================= FASE 2: DOBLE SALUDO VISCOSO DE SLIME (38% - 76%) ================= */
+  /* Cuadro 15 (1.09s): Inicio de flexión hacia la izquierda */
+  39.5% {
+    transform: scale3d(1.02, 0.98, 1) rotate(3deg);
+  }
+
+  /* Cuadro 16 (1.18s): Inclinación izquierda fluida */
+  42.5% {
+    transform: scale3d(1.05, 0.95, 1) rotate(8deg);
+  }
+
+  /* Cuadro 17 (1.26s): Flexión pronunciada izquierda */
+  45.5% {
+    transform: scale3d(1.08, 0.92, 1) rotate(13deg);
+  }
+
+  /* Cuadro 18 (1.33s): Ápice de saludo izquierdo con cojín de punta */
+  48.0% {
+    transform: scale3d(1.04, 0.96, 1) rotate(15deg);
+  }
+
+  /* Cuadro 19 (1.40s): Recoil gelatinoso hacia el centro */
+  50.5% {
+    transform: scale3d(0.98, 1.02, 1) rotate(11deg);
+  }
+
+  /* Cuadro 20 (1.48s): Barrido rápido por el centro (elongación por inercia) */
+  53.5% {
+    transform: scale3d(0.92, 1.08, 1) rotate(4deg);
+  }
+
+  /* Cuadro 21 (1.55s): Cruzando el eje central */
+  56.0% {
+    transform: scale3d(0.90, 1.10, 1) rotate(-2deg);
+  }
+
+  /* Cuadro 22 (1.62s): Desplazamiento hacia la derecha */
+  58.5% {
+    transform: scale3d(0.96, 1.04, 1) rotate(-8deg);
+  }
+
+  /* Cuadro 23 (1.71s): Inclinación hacia la derecha */
+  61.5% {
+    transform: scale3d(1.04, 0.96, 1) rotate(-13deg);
+  }
+
+  /* Cuadro 24 (1.78s): Ápice de saludo derecho */
+  64.0% {
+    transform: scale3d(1.02, 0.98, 1) rotate(-14deg);
+  }
+
+  /* Cuadro 25 (1.85s): Retorno elástico al centro */
+  66.5% {
+    transform: scale3d(0.97, 1.03, 1) rotate(-9deg);
+  }
+
+  /* Cuadro 26 (1.92s): Segundo saludo suave */
+  69.0% {
+    transform: scale3d(0.94, 1.06, 1) rotate(-2deg);
+  }
+
+  /* Cuadro 27 (1.99s): Vaivén sutil de desaceleración */
+  71.5% {
+    transform: scale3d(1.03, 0.97, 1) rotate(5deg);
+  }
+
+  /* Cuadro 28 (2.06s): Ajuste final de onda */
+  74.0% {
+    transform: scale3d(0.98, 1.02, 1) rotate(-2deg);
+  }
+
+  /* Cuadro 29 (2.13s): Equilibrio estable */
+  76.5% {
+    transform: scale3d(1, 1, 1) rotate(0deg);
+  }
+
+  /* ================= FASE 3: REABSORCIÓN LÍQUIDA Y FUSIÓN VISCOSA (77% - 100%) ================= */
+  /* Cuadro 30 (2.21s): Pausa antes de la reabsorción */
+  79.0% {
+    transform: scale3d(1.02, 0.98, 1) rotate(1deg);
+  }
+
+  /* Cuadro 31 (2.30s): Pérdida de tensión superficial - la aleta se vence hacia abajo */
+  82.0% {
+    transform: scale3d(1.08, 0.90, 1) rotate(3deg);
+  }
+
+  /* Cuadro 32 (2.38s): Escurrimiento denso hacia la base */
+  85.0% {
+    transform: scale3d(1.18, 0.76, 1) rotate(6deg);
+  }
+
+  /* Cuadro 33 (2.46s): Se ensancha sobre el hombro como charco de slime */
+  88.0% {
+    transform: scale3d(1.28, 0.58, 1) rotate(9deg);
+    opacity: 0.98;
+  }
+
+  /* Cuadro 34 (2.55s): Película viscosa aplanada */
+  91.0% {
+    transform: scale3d(1.34, 0.38, 1) rotate(12deg);
+    opacity: 0.92;
+  }
+
+  /* Cuadro 35 (2.63s): Fusión avanzada con la masa del cuerpo */
+  94.0% {
+    transform: scale3d(1.20, 0.20, 1) rotate(14deg);
+    opacity: 0.75;
+  }
+
+  /* Cuadro 36 (2.72s): Último remanente de menisco */
+  97.0% {
+    transform: scale3d(0.70, 0.08, 1) rotate(15deg);
+    opacity: 0.40;
+  }
+
+  /* Cuadro 37 (2.80s): Reabsorción total en el slime */
+  100% {
+    transform: scale3d(0, 0, 1) rotate(16deg);
+    opacity: 0;
+  }
+}
+
+/* Modo aleta extendida (Ciclo de respiración y bamboleo viscoso continuo a 30fps) */
+.rimuru-arm-extended {
+  transform-box: view-box;
+  transform-origin: 60px 82px;
+  animation: rimuruArmLoopWave 2.4s ease-in-out infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes rimuruArmLoopWave {
+  0% {
+    transform: scale3d(1, 1, 1) rotate(0deg);
+  }
+  6% {
+    transform: scale3d(1.02, 0.98, 1) rotate(4deg);
+  }
+  12% {
+    transform: scale3d(1.06, 0.94, 1) rotate(9deg);
+  }
+  18% {
+    transform: scale3d(1.08, 0.92, 1) rotate(14deg);
+  }
+  24% {
+    transform: scale3d(1.04, 0.96, 1) rotate(16deg);
+  }
+  30% {
+    transform: scale3d(0.97, 1.03, 1) rotate(12deg);
+  }
+  36% {
+    transform: scale3d(0.92, 1.08, 1) rotate(5deg);
+  }
+  42% {
+    transform: scale3d(0.90, 1.10, 1) rotate(0deg);
+  }
+  48% {
+    transform: scale3d(0.93, 1.07, 1) rotate(-6deg);
+  }
+  54% {
+    transform: scale3d(1.02, 0.98, 1) rotate(-11deg);
+  }
+  60% {
+    transform: scale3d(1.06, 0.94, 1) rotate(-14deg);
+  }
+  66% {
+    transform: scale3d(1.03, 0.97, 1) rotate(-15deg);
+  }
+  72% {
+    transform: scale3d(0.96, 1.04, 1) rotate(-10deg);
+  }
+  78% {
+    transform: scale3d(0.92, 1.08, 1) rotate(-4deg);
+  }
+  84% {
+    transform: scale3d(0.91, 1.09, 1) rotate(0deg);
+  }
+  90% {
+    transform: scale3d(0.96, 1.04, 1) rotate(2deg);
+  }
+  95% {
+    transform: scale3d(0.99, 1.01, 1) rotate(1deg);
+  }
+  100% {
+    transform: scale3d(1, 1, 1) rotate(0deg);
+  }
+}
+
+/* ========================================================
+   ANIMACIÓN DE DERRETIRSE DE RIMURU SLIME (24 FRAMES - 60 FPS FLUIDO)
+   - Base de inicio: solorimuru con máscara de Shizue
+   - Base final: manyslime_08_melted_flat
+   - Transición completa estructurada en 24 frames de física pura
+   - Renderizado acelerado por GPU a 60 fps (translate3d, scale3d)
+   ======================================================== */
+
+/* Contenedor durante el ciclo de derretirse */
+.rimuru-melt-container {
+  transform-origin: bottom center !important;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+/* 1. CUERPO ERGUIDO (base manyslime_01_neutral.svg): Estiramiento elástico prolongado (+0.5s puro estirarse), colapso líquido y derretimiento */
+.rimuru-standing-melt {
+  transform-origin: 184px 224px !important;
+  animation: rimuruStandingMelt 4.3s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes rimuruStandingMelt {
+  /* Frame 1 (0.00s / 0.0%): Reposo neutro en el suelo */
+  0.0% {
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    opacity: 1;
+  }
+  /* Frame 2 (0.18s / 4.2%): Anticipación - compresión elástica contra el piso */
+  4.2% {
+    transform: translate3d(0, 0, 0) scale3d(1.22, 0.78, 1);
+    opacity: 1;
+  }
+  /* Frame 3 (0.35s / 8.1%): Máxima compresión de resorte viscoso */
+  8.1% {
+    transform: translate3d(0, 0, 0) scale3d(1.36, 0.64, 1);
+    opacity: 1;
+  }
+  /* ==================== FASE ESTIRAMIENTO PURO (+0.5s MÁS DE PURO ESTIRARSE: 0.35s a 1.45s) ==================== */
+  /* Frame 4 (0.60s / 14.0%): ¡COMIENZA EL ESTIRAMIENTO! Se elonga verticalmente desde el piso sin despegarse */
+  14.0% {
+    transform: translate3d(0, 0, 0) scale3d(0.88, 1.20, 1);
+    opacity: 1;
+  }
+  /* Frame 5 (0.88s / 20.5%): Slime viscoso estirándose alto con gran tensión líquida */
+  20.5% {
+    transform: translate3d(0, 0, 0) scale3d(0.78, 1.40, 1);
+    opacity: 1;
+  }
+  /* Frame 6 (1.18s / 27.4%): Elongación vertical extrema - gelatina estirada continua */
+  27.4% {
+    transform: translate3d(0, 0, 0) scale3d(0.70, 1.55, 1);
+    opacity: 1;
+  }
+  /* Frame 7 (1.45s / 33.7%): ÁPICE DE ESTIRAMIENTO MÁXIMO (+0.5s de puro estiramiento completo) */
+  33.7% {
+    transform: translate3d(0, 0, 0) scale3d(0.66, 1.65, 1);
+    opacity: 1;
+  }
+  /* ==================== FASE COLAPSO LÍQUIDO Y SPLAT (1.45s a 1.80s) ==================== */
+  /* Frame 8 (1.55s / 36.0%): Falla de tensión superficial: el domo se vence y colapsa hacia abajo */
+  36.0% {
+    transform: translate3d(0, 0, 0) scale3d(1.15, 0.85, 1) rotate(-2deg);
+    opacity: 1;
+  }
+  /* Frame 9 (1.68s / 39.1%): Masa líquida cayendo acelerada pesadamente hacia la base */
+  39.1% {
+    transform: translate3d(0, 0, 0) scale3d(1.48, 0.50, 1) rotate(1deg);
+    opacity: 1;
+  }
+  /* Frame 10 (1.80s / 41.9%): ¡SPLAT! Aplastamiento total y dispersión líquida en el piso */
+  41.9% {
+    transform: translate3d(0, 0, 0) scale3d(1.88, 0.15, 1);
+    opacity: 0.85;
+  }
+  /* Frame 11 (1.95s / 45.3%): Absorción completa por el charco plano manyslime_08 */
+  45.3% {
+    transform: translate3d(0, 0, 0) scale3d(1.90, 0.00, 1);
+    opacity: 0;
+  }
+  /* Frames 12 - 17 (45.3% a 69.8% / 1.80s a 3.00s -> EXACTAMENTE 1.2 SEGUNDOS EXTENDIDO PLANO):
+     Inactivo mientras manyslime_08_melted_flat toma el control total en el suelo */
+  50.0% {
+    transform: translate3d(0, 0, 0) scale3d(1.90, 0.00, 1);
+    opacity: 0;
+  }
+  55.8% {
+    transform: translate3d(0, 0, 0) scale3d(1.90, 0.00, 1);
+    opacity: 0;
+  }
+  60.5% {
+    transform: translate3d(0, 0, 0) scale3d(1.90, 0.00, 1);
+    opacity: 0;
+  }
+  65.2% {
+    transform: translate3d(0, 0, 0) scale3d(1.90, 0.00, 1);
+    opacity: 0;
+  }
+  69.8% {
+    transform: translate3d(0, 0, 0) scale3d(1.90, 0.00, 1);
+    opacity: 0;
+  }
+  /* ==================== FASE RECONSTITUCIÓN (3.00s a 4.30s) ==================== */
+  /* Frame 18 (3.25s / 75.6%): Reconstitución: la masa converge y emerge del suelo */
+  75.6% {
+    transform: translate3d(0, 0, 0) scale3d(1.45, 0.22, 1);
+    opacity: 0.35;
+  }
+  /* Frame 19 (3.55s / 82.6%): Ascenso viscoso desde el piso */
+  82.6% {
+    transform: translate3d(0, 0, 0) scale3d(1.25, 0.60, 1);
+    opacity: 0.75;
+  }
+  /* Frame 20 (3.85s / 89.5%): Columna de gelatina subiendo (slurp) */
+  89.5% {
+    transform: translate3d(0, 0, 0) scale3d(0.90, 1.18, 1);
+    opacity: 0.95;
+  }
+  /* Frame 21 (4.05s / 94.2%): Estiramiento vertical de reconstitución */
+  94.2% {
+    transform: translate3d(0, 0, 0) scale3d(0.80, 1.32, 1);
+    opacity: 1;
+  }
+  /* Frame 22 (4.18s / 97.2%): Recoil elástico hacia abajo */
+  97.2% {
+    transform: translate3d(0, 0, 0) scale3d(0.92, 1.10, 1);
+    opacity: 1;
+  }
+  /* Frame 23 (4.25s / 98.8%): Micro-asentamiento con rebote de gelatina */
+  98.8% {
+    transform: translate3d(0, 0, 0) scale3d(1.06, 0.95, 1);
+    opacity: 1;
+  }
+  /* Frame 24 (4.30s / 100.0%): Reposo neutro perfecto */
+  100.0% {
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    opacity: 1;
+  }
+}
+
+/* 2. CHARCO PLANO (manyslime_08_melted_flat): Ondas de impacto líquido y salpicadura en 24 frames */
+.rimuru-melted-puddle {
+  transform-origin: 184px 224px !important;
+  animation: rimuruMeltedPuddleGrow 4.3s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes rimuruMeltedPuddleGrow {
+  /* Frames 1 - 7: Inactivo mientras Rimuru se estira y colapsa */
+  0.0% {
+    transform: scale3d(0.50, 0.01, 1);
+    opacity: 0;
+  }
+  4.2% {
+    transform: scale3d(0.50, 0.01, 1);
+    opacity: 0;
+  }
+  8.1% {
+    transform: scale3d(0.50, 0.01, 1);
+    opacity: 0;
+  }
+  14.0% {
+    transform: scale3d(0.50, 0.01, 1);
+    opacity: 0;
+  }
+  20.5% {
+    transform: scale3d(0.50, 0.01, 1);
+    opacity: 0;
+  }
+  27.4% {
+    transform: scale3d(0.50, 0.01, 1);
+    opacity: 0;
+  }
+  33.7% {
+    transform: scale3d(0.50, 0.01, 1);
+    opacity: 0;
+  }
+  36.0% {
+    transform: scale3d(0.50, 0.01, 1);
+    opacity: 0;
+  }
+  /* Frame 9 (1.68s / 39.1%): Primer contacto del chorro líquido con el suelo */
+  39.1% {
+    transform: scale3d(0.65, 0.15, 1);
+    opacity: 0.25;
+  }
+  /* Frame 10 (1.80s / 41.9%): ¡IMPACTO LÍQUIDO! Expansión explosiva de las ondas del charco */
+  41.9% {
+    transform: scale3d(1.10, 0.70, 1);
+    opacity: 0.90;
+  }
+  /* ==================== FASE EXTENDIDO TIRADO EN EL SUELO (EXACTAMENTE 1.2 SEGUNDOS: 1.80s a 3.00s) ==================== */
+  /* Frame 11 (1.95s / 45.3%): ¡Overshoot lateral extremo! El charco se expande al máximo */
+  45.3% {
+    transform: scale3d(1.22, 0.76, 1);
+    opacity: 1;
+  }
+  /* Frame 12 (2.15s / 50.0%): Ondas líquidas extendidas por todos los lóbulos */
+  50.0% {
+    transform: scale3d(1.14, 0.86, 1);
+    opacity: 1;
+  }
+  /* Frame 13 (2.40s / 55.8%): Rebote elástico de tensión superficial */
+  55.8% {
+    transform: scale3d(0.97, 1.05, 1);
+    opacity: 1;
+  }
+  /* Frame 14 (2.60s / 60.5%): Respiración líquida extendida sobre el piso */
+  60.5% {
+    transform: scale3d(1.02, 0.98, 1);
+    opacity: 1;
+  }
+  /* Frame 15 (2.80s / 65.2%): Suave oscilación de gelatina derretida */
+  65.2% {
+    transform: scale3d(0.99, 1.01, 1);
+    opacity: 1;
+  }
+  /* Frame 16 (3.00s / 69.8%): Fin de la permanencia extendida de exactamente 1.2 segundos */
+  69.8% {
+    transform: scale3d(1.00, 1.00, 1);
+    opacity: 1;
+  }
+  /* ==================== FASE RECONSTITUCIÓN Y CONVERGENCIA (3.00s a 4.30s) ==================== */
+  /* Frame 18 (3.25s / 75.6%): El charco se contrae hacia adentro preparando la subida */
+  75.6% {
+    transform: scale3d(0.75, 0.50, 1);
+    opacity: 0.65;
+  }
+  /* Frame 19 (3.55s / 82.6%): Succión rápida hacia el núcleo central */
+  82.6% {
+    transform: scale3d(0.40, 0.18, 1);
+    opacity: 0.25;
+  }
+  /* Frame 20 (3.85s / 89.5%): Fusión completada con el cuerpo que asciende */
+  89.5% {
+    transform: scale3d(0.15, 0.00, 1);
+    opacity: 0;
+  }
+  /* Frames 21 - 24: Inactivo */
+  94.2% {
+    transform: scale3d(0, 0, 1);
+    opacity: 0;
+  }
+  97.2% {
+    transform: scale3d(0, 0, 1);
+    opacity: 0;
+  }
+  100.0% {
+    transform: scale3d(0, 0, 1);
+    opacity: 0;
+  }
+}
+
+/* 3. MÁSCARA DE SHIZUE: Sube con el estiramiento prolongado, cae y queda acostada casi en horizontal (1.2s), y vuelve poco a poco a su inclinación normal */
+.shizue-mask-melt {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: shizueMaskMelt 4.3s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes shizueMaskMelt {
+  /* Frame 1 (0.0%): Posición e inclinación normal */
+  0.0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  /* Frame 2 (4.2%): Acompaña compresión previa hacia el piso */
+  4.2% {
+    transform: translate3d(0, 5px, 0) rotate(-1deg) scale(1.01, 0.98);
+  }
+  /* Frame 3 (8.1%): Máxima compresión */
+  8.1% {
+    transform: translate3d(0, 10px, 0) rotate(-2deg) scale(1.03, 0.95);
+  }
+  /* ==================== ESTIRAMIENTO PURO (+0.5s MÁS): SUBE LENTAMENTE CON LA MASA ==================== */
+  /* Frame 4 (14.0%): Comienza a ascender al compás del estiramiento del slime */
+  14.0% {
+    transform: translate3d(0, -16px, 0) rotate(-1.5deg) scale(0.99, 1.03);
+  }
+  /* Frame 5 (20.5%): Sube más alto con la gelatina estirada */
+  20.5% {
+    transform: translate3d(0, -30px, 0) rotate(-2deg) scale(0.97, 1.05);
+  }
+  /* Frame 6 (27.4%): Gran elevación vertical */
+  27.4% {
+    transform: translate3d(0, -42px, 0) rotate(-2.5deg) scale(0.96, 1.06);
+  }
+  /* Frame 7 (33.7%): Ápice del estiramiento: máxima altura alcanzada en la cúspide */
+  33.7% {
+    transform: translate3d(0, -50px, 0) rotate(-3deg) scale(0.95, 1.07);
+  }
+  /* ==================== COLAPSO Y CAÍDA ==================== */
+  /* Frame 8 (36.0%): Pérdida de sustento: la máscara cae y comienza a tumbarse hacia la horizontal */
+  36.0% {
+    transform: translate3d(-3px, -20px, 0) rotate(-14deg) scale(0.98);
+  }
+  /* Frame 9 (39.1%): Descenso acelerado tumbándose más */
+  39.1% {
+    transform: translate3d(-7px, 32px, 0) rotate(-36deg) scale(0.95);
+  }
+  /* Frame 10 (41.9%): ¡AMERIZAJE LÍQUIDO! Cae de plano sobre el charco que estalla */
+  41.9% {
+    transform: translate3d(-10px, 78px, 0) rotate(-58deg) scale(0.90);
+  }
+  /* ==================== FASE MÁSCARA ACOSTADA CASI EN HORIZONTAL (EXACTAMENTE 1.2 SEGUNDOS: 1.80s a 3.00s) ==================== */
+  /* Frame 11 (45.3%): Rebote elástico en la gelatina del charco */
+  45.3% {
+    transform: translate3d(-10px, 74px, 0) rotate(-53deg) scale(0.915);
+  }
+  /* Frame 12 (50.0%): Reposo acostada casi en horizontal descansando sobre el charco plano */
+  50.0% {
+    transform: translate3d(-10px, 76px, 0) rotate(-55deg) scale(0.91);
+  }
+  /* Frame 13 (55.8%): Flotación horizontal estable sobre el charco */
+  55.8% {
+    transform: translate3d(-10px, 76px, 0) rotate(-55deg) scale(0.91);
+  }
+  /* Frame 14 (60.5%): Suave acompañamiento de la respiración del charco */
+  60.5% {
+    transform: translate3d(-10px, 77.5px, 0) rotate(-56.5deg) scale(0.905);
+  }
+  /* Frame 15 (65.2%): Descanso horizontal pacífico */
+  65.2% {
+    transform: translate3d(-10px, 76px, 0) rotate(-55deg) scale(0.91);
+  }
+  /* Frame 16 (69.8%): Fin de los 1.2 segundos acostada horizontalmente sobre el charco */
+  69.8% {
+    transform: translate3d(-10px, 76px, 0) rotate(-55deg) scale(0.91);
+  }
+  /* ==================== FASE RECUPERACIÓN: VUELVE POCO A POCO A SU INCLINACIÓN NORMAL ==================== */
+  /* Frame 18 (75.6%): La masa converge y empieza a levantar la máscara desrotándola poco a poco */
+  75.6% {
+    transform: translate3d(-8px, 58px, 0) rotate(-38deg) scale(0.93);
+  }
+  /* Frame 19 (82.6%): Subiendo con el cuerpo, enderezándose progresivamente poco a poco */
+  82.6% {
+    transform: translate3d(-5px, 32px, 0) rotate(-22deg) scale(0.96);
+  }
+  /* Frame 20 (89.5%): Ascenso elástico, casi vertical */
+  89.5% {
+    transform: translate3d(-2px, 0px, 0) rotate(-9deg) scale(0.99);
+  }
+  /* Frame 21 (94.2%): Overshoot elástico suave */
+  94.2% {
+    transform: translate3d(0, -12px, 0) rotate(-2deg) scale(1.02);
+  }
+  /* Frame 22 (97.2%): Asentamiento suave en la cara de Rimuru */
+  97.2% {
+    transform: translate3d(0, 2px, 0) rotate(0.5deg) scale(1.00);
+  }
+  /* Frame 24 (100.0%): Retorno exacto y perfecto a la posición e inclinación normal */
+  100.0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+/* 4. SOMBRA EN EL SUELO: Sincronizada con estiramiento prolongado grounded y charco extendido */
+.rimuru-shadow-melt {
+  animation: rimuruShadowMelt 4.3s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+  will-change: transform, opacity;
+  transform-origin: center center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes rimuruShadowMelt {
+  0.0% {
+    transform: scale3d(1, 1, 1);
+    opacity: 0.74;
+  }
+  /* En compresión: sombra más ancha y oscura pegada al piso */
+  8.1% {
+    transform: scale3d(1.36, 1.26, 1);
+    opacity: 0.88;
+  }
+  /* En el estiramiento vertical prolongado: la sombra se angosta pero sigue densa porque está en el suelo */
+  20.5% {
+    transform: scale3d(0.85, 0.85, 1);
+    opacity: 0.72;
+  }
+  33.7% {
+    transform: scale3d(0.78, 0.78, 1);
+    opacity: 0.70;
+  }
+  /* En la caída y colapso líquido: la sombra se ensancha */
+  39.1% {
+    transform: scale3d(1.28, 1.18, 1);
+    opacity: 0.82;
+  }
+  /* En el impacto SPLAT: la sombra estalla lateralmente */
+  41.9% {
+    transform: scale3d(1.68, 1.42, 1);
+    opacity: 0.95;
+  }
+  /* Máxima expansión del charco */
+  45.3% {
+    transform: scale3d(1.72, 1.45, 1);
+    opacity: 0.92;
+  }
+  /* Permanencia durante el charco extendido (1.2s: 41.9% a 69.8%) */
+  50.0% {
+    transform: scale3d(1.48, 1.30, 1);
+    opacity: 0.88;
+  }
+  55.8% {
+    transform: scale3d(1.48, 1.30, 1);
+    opacity: 0.88;
+  }
+  60.5% {
+    transform: scale3d(1.50, 1.32, 1);
+    opacity: 0.89;
+  }
+  65.2% {
+    transform: scale3d(1.48, 1.30, 1);
+    opacity: 0.88;
+  }
+  69.8% {
+    transform: scale3d(1.48, 1.30, 1);
+    opacity: 0.88;
+  }
+  /* Contracción previa a la subida */
+  75.6% {
+    transform: scale3d(1.22, 1.10, 1);
+    opacity: 0.80;
+  }
+  /* Al estirarse de pie */
+  89.5% {
+    transform: scale3d(0.90, 0.90, 1);
+    opacity: 0.72;
+  }
+  /* Aterrizaje final */
+  100.0% {
+    transform: scale3d(1, 1, 1);
+    opacity: 0.74;
+  }
+}
+
+/* 5. MODO CHARCO CONTINUO (manyslime_08_melted_flat en reposo) */
+.rimuru-puddle-idle {
+  transform-origin: 184px 224px !important;
+  animation: rimuruPuddleIdle 3.6s ease-in-out infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes rimuruPuddleIdle {
+  0%, 100% {
+    transform: scale3d(1, 1, 1);
+  }
+  50% {
+    transform: scale3d(1.03, 0.96, 1);
+  }
+}
+
+.shizue-mask-puddle-idle {
+  transform-box: fill-box;
+  transform-origin: center center;
+  transform: translate3d(-10px, 76px, 0) rotate(-55deg) scale(0.91);
+  animation: shizueMaskPuddleIdle 3.6s ease-in-out infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes shizueMaskPuddleIdle {
+  0%, 100% {
+    transform: translate3d(-10px, 76px, 0) rotate(-55deg) scale(0.91);
+  }
+  50% {
+    transform: translate3d(-10px, 77.5px, 0) rotate(-56.5deg) scale(0.905);
+  }
+}
