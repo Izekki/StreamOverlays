@@ -21,6 +21,7 @@ export default {
       fontFamily: {
         kosugi: ['"Kosugi Maru"', 'sans-serif'],
         serifJp: ['"Noto Serif JP"', 'serif'],
+        cinzel: ['"Cinzel"', '"Noto Serif JP"', 'serif'],
         sans: ['Inter', 'sans-serif'],
       },
       boxShadow: {
