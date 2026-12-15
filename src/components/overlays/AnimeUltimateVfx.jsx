@@ -600,6 +600,89 @@ function createCircleCanvas(type, variant = 'primary') {
     }
   }
 
+  // 14B. NARUTO — SHINRA TENSEI (Anillos concéntricos del Rinnegan)
+  else if (type === 'naruto_shinra_tensei') {
+    const purple = variant === 'primary' ? '#C084FC' : '#A855F7';
+    const white = '#F5F3FF';
+    const glow = '#6D28D9';
+    [478, 412, 344, 276, 208, 138, 72].forEach((r, idx) => {
+      drawGlowRing(ctx, r, idx === 0 ? 10 : 6, idx % 2 === 0 ? purple : white, glow);
+    });
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(245,243,255,0.45)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * 138, Math.sin(a) * 138);
+      ctx.lineTo(Math.cos(a) * 478, Math.sin(a) * 478);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  // 14C. ONE PIECE — GEAR 5 (Nubes blancas del Dios del Sol Nika + Rayos de Sol)
+  else if (type === 'onepiece_gear5') {
+    const white = '#FFFFFF';
+    const accent = variant === 'primary' ? '#F8FAFC' : '#F87171';
+    const glow = variant === 'primary' ? '#CBD5E1' : '#EF4444';
+    drawGlowRing(ctx, 474, 8, white, glow);
+    drawGlowRing(ctx, 405, 5, accent, glow, [32, 16]);
+    drawGlowRing(ctx, 270, 4, white, glow);
+    // 16 arcos de nubes Hagoromo alrededor del círculo
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      ctx.save();
+      ctx.translate(Math.cos(a) * 350, Math.sin(a) * 350);
+      drawGlowRing(ctx, 64, 5, white, glow);
+      ctx.restore();
+    }
+    drawGlowPoly(ctx, 8, 270, 0, 4.5, accent, glow);
+  }
+
+  // 14D. OVERLORD — FALLEN DOWN (Sello Super-Tier YGGDRASIL turquesa-blanco)
+  else if (type === 'overlord_fallen_down') {
+    const cyan = variant === 'primary' ? '#22D3EE' : '#38BDF8';
+    const white = '#ECFEFF';
+    const glow = '#0891B2';
+    drawGlowRing(ctx, 478, 9, cyan, glow);
+    drawGlowRing(ctx, 450, 3, white, glow, [20, 8, 6, 8]);
+    drawGlowRing(ctx, 372, 6, cyan, glow);
+    drawGlowRing(ctx, 250, 5, white, glow);
+    drawGlowPoly(ctx, 6, 450, 0, 5, cyan, glow);
+    drawGlowPoly(ctx, 6, 450, Math.PI / 6, 4, white, glow);
+    drawGlowPoly(ctx, 12, 372, 0, 3.5, cyan, glow);
+    const runes = ['超', '位', '魔', '法', '天', '空', '墜', '落'];
+    ctx.font = '900 34px "Noto Serif JP", serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = white;
+    ctx.shadowColor = cyan;
+    ctx.shadowBlur = 22;
+    for (let i = 0; i < 16; i++) {
+      ctx.save();
+      ctx.rotate((i / 16) * Math.PI * 2 + Math.PI / 2);
+      ctx.fillText(runes[i % runes.length], 0, -412);
+      ctx.restore();
+    }
+  }
+
+  // 14E. FATE — EXCALIBUR & AOT — TITAN TRANSFORMATION (Sellos dorados de luz sagrada / Caminos)
+  else if (type === 'fate_excalibur' || type === 'aot_titan') {
+    const isTitan = type === 'aot_titan';
+    const gold = '#FACC15';
+    const sec = isTitan ? '#34D399' : '#38BDF8';
+    const bright = '#FEFCE8';
+    const glow = isTitan ? '#10B981' : '#D97706';
+    drawGlowRing(ctx, 478, 8, gold, glow);
+    drawGlowRing(ctx, 450, 3, bright, glow, [34, 14]);
+    drawGlowRing(ctx, 360, 6, sec, glow);
+    drawGlowRing(ctx, 210, 4, bright, glow);
+    drawGlowPoly(ctx, 4, 450, 0, 5, gold, glow);
+    drawGlowPoly(ctx, 4, 450, Math.PI / 4, 5, bright, glow);
+    drawGlowPoly(ctx, 8, 360, Math.PI / 8, 4, sec, glow);
+  }
+
   // 15. SANDALPHON (Tohka) / KAMEHAMEHA / HOLLOW PURPLE / ATOMIC
   else {
     const isViolet = type === 'atomic' || type === 'hollow_purple' || type === 'dal_sandalphon';
@@ -833,6 +916,16 @@ function getPaletteForType(type) {
       return ['#FFFFFF', '#E0F2FE', '#38BDF8', '#6366F1', '#4338CA'];
     case 'kamehameha':
       return ['#FFFFFF', '#E0F2FE', '#38BDF8', '#3B82F6', '#FDE047'];
+    case 'naruto_shinra_tensei':
+      return ['#FFFFFF', '#E9D5FF', '#A855F7', '#FB923C', '#6D28D9'];
+    case 'aot_titan':
+      return ['#FFFFFF', '#FEF08A', '#FACC15', '#34D399', '#EA580C'];
+    case 'fate_excalibur':
+      return ['#FFFFFF', '#FEFCE8', '#FDE047', '#F59E0B', '#38BDF8'];
+    case 'onepiece_gear5':
+      return ['#FFFFFF', '#F8FAFC', '#E2E8F0', '#F87171', '#FDE047'];
+    case 'overlord_fallen_down':
+      return ['#FFFFFF', '#ECFEFF', '#67E8F9', '#22D3EE', '#0284C7'];
     default:
       return ['#FFFFFF', '#C084FC', '#38BDF8', '#F472B6', '#FDE047'];
   }
@@ -885,6 +978,16 @@ function getPillarColorsForType(type) {
       return ['rgba(67,56,202,0.58)', 'rgba(186,230,253,0.9)', 'rgba(14,165,233,0.55)'];
     case 'kamehameha':
       return ['rgba(37,99,235,0.58)', 'rgba(255,255,255,0.96)', 'rgba(56,189,248,0.65)'];
+    case 'naruto_shinra_tensei':
+      return ['rgba(109,40,217,0.58)', 'rgba(245,243,255,0.92)', 'rgba(249,115,22,0.52)'];
+    case 'aot_titan':
+      return ['rgba(16,185,129,0.55)', 'rgba(254,249,195,0.98)', 'rgba(250,204,21,0.68)'];
+    case 'fate_excalibur':
+      return ['rgba(245,158,11,0.62)', 'rgba(255,255,255,0.98)', 'rgba(253,224,71,0.68)'];
+    case 'onepiece_gear5':
+      return ['rgba(226,232,240,0.62)', 'rgba(255,255,255,0.98)', 'rgba(239,68,68,0.48)'];
+    case 'overlord_fallen_down':
+      return ['rgba(6,182,212,0.65)', 'rgba(255,255,255,0.98)', 'rgba(56,189,248,0.65)'];
     default:
       return ['rgba(168,85,247,0.5)', 'rgba(255,255,255,0.85)', 'rgba(56,189,248,0.5)'];
   }
@@ -1003,7 +1106,10 @@ export const AnimeUltimateVfx = ({
       };
 
       const isGroundOrigin =
-        type === 'enhance_armament' || type === 'eugeo_release' || type === 'dal_zadkiel';
+        type === 'enhance_armament' ||
+        type === 'eugeo_release' ||
+        type === 'dal_zadkiel' ||
+        type === 'fate_excalibur';
       const groundY = isVertical ? -3.4 : -2.35;
       const skyY = isVertical ? 4.35 : 3.25;
 
@@ -1017,7 +1123,17 @@ export const AnimeUltimateVfx = ({
       worldGroup.add(backHalo);
 
       const skyCircle = makeCircle(circleTex1);
-      skyCircle.position.set(0, type === 'rimuru_megiddo' || type === 'dal_metatron' || type === 'kirito_release' ? skyY : 2.35, -0.4);
+      skyCircle.position.set(
+        0,
+        type === 'rimuru_megiddo' ||
+          type === 'dal_metatron' ||
+          type === 'kirito_release' ||
+          type === 'overlord_fallen_down' ||
+          type === 'aot_titan'
+          ? skyY
+          : 2.35,
+        -0.4
+      );
       skyCircle.rotation.x = Math.PI * 0.4;
       worldGroup.add(skyCircle);
 
@@ -2084,8 +2200,78 @@ export const AnimeUltimateVfx = ({
         }
 
         // ═════════════════════════════════════════════════════════════════════
-        // MODO I: RESTO DE PODERES (Megumin Full & Fast, Kirito Enhance, Tohka, Kotori,
-        // Mukuro, Natsumi, Mio Ain Soph Aur, Malevolent Shrine, Bankai, Thunderclap, Arise, Kamehameha)
+        // MODO H2: OVERLORD FALLEN DOWN & AOT TITAN (ORIGEN EN EL CIELO SUPERIOR -> PILAR COLOSAL)
+        // ═════════════════════════════════════════════════════════════════════
+        else if (type === 'overlord_fallen_down' || type === 'aot_titan') {
+          const isFallen = type === 'overlord_fallen_down';
+          const fired = t >= boomT;
+          const p = clamp01(t / boomT);
+          const dt = Math.max(0, t - boomT);
+          const ex = easeOutExpo(dt / 1.4);
+
+          // Sello Super-Tier / Rayo formándose ALTO en el cielo
+          skyCircle.scale.setScalar(
+            easeOutCubic(t / 1.3) * (fired ? (isFallen ? 10.5 : 8.2) + ex * 4 : (isFallen ? 7.8 : 5.4))
+          );
+          skyCircle.material.opacity = clamp01(t / 0.45) * 0.95 * fadeOut;
+          skyCircle.rotation.z = t * (fired ? 2.4 : 1.0);
+
+          floorCircle.position.set(0, groundY, 0);
+          floorCircle.scale.setScalar(
+            easeOutCubic(t / 1.4) * (fired ? 9.2 + ex * 5 : 4.2 + p * 2.2)
+          );
+          floorCircle.material.opacity = clamp01(t / 0.6) * (fired ? 0.92 : 0.65) * fadeOut;
+          floorCircle.rotation.z = -t * 1.4;
+
+          if (fired) {
+            // Pilar celestial / relámpago titán cayendo RECTO DEL CIELO AL SUELO!
+            pillarMat.opacity = Math.max(0, 0.98 - dt * (isFallen ? 0.16 : 0.34)) * fadeOut;
+            energyPillar.scale.set((isFallen ? 2.6 : 1.8) + ex * (isFallen ? 3.8 : 2.6), 1, 1);
+
+            blastCore.scale.setScalar(1.2 + ex * 11.5);
+            blastCoreMat.opacity = Math.max(0, 0.96 - dt * 0.65);
+            blastHalo.scale.setScalar(1.8 + ex * 16);
+            blastHaloMat.opacity = Math.max(0, 0.85 - dt * 0.4);
+
+            shockRings.forEach((sr, idx) => {
+              const rdt = Math.max(0, dt - idx * 0.15);
+              sr.position.set(0, isFallen ? groundY + 0.5 : 0, 0);
+              sr.rotation.x = isFallen ? -Math.PI * 0.42 : 0.15;
+              sr.scale.setScalar(0.6 + easeOutCubic(rdt / 1.55) * (15 + idx * 4.5));
+              sr.material.opacity = Math.max(0, (1 - rdt / 1.55) * 0.96);
+            });
+          } else {
+            pillarMat.opacity = clamp01((t - 0.5) / 1.2) * (isFallen ? 0.42 : 0.25);
+            energyPillar.scale.set(0.35 + p * 0.45, 1, 1);
+            shockRings.forEach((sr) => {
+              sr.material.opacity = 0;
+            });
+          }
+
+          particleMat.opacity = clamp01(t / 0.4) * 0.96 * fadeOut;
+          const drag = 1 - Math.exp(-dt * 1.35);
+          for (let i = 0; i < PARTICLE_COUNT; i++) {
+            const ba = seeds[i * 4];
+            const br = seeds[i * 4 + 1];
+            const by = seeds[i * 4 + 2];
+            const spd = seeds[i * 4 + 3];
+            if (!fired) {
+              // Descendiendo desde el sello celestial hacia el centro
+              const fall = skyY - ((by + 4.5 + t * spd * 3.8) % 8.5);
+              posArr[i * 3] = Math.cos(ba + t * 1.2) * br * 0.65;
+              posArr[i * 3 + 1] = fall;
+              posArr[i * 3 + 2] = Math.sin(ba + t * 1.2) * br * 0.45 - 0.5;
+            } else {
+              posArr[i * 3] = burstDirs[i * 3] * drag * 1.05;
+              posArr[i * 3 + 1] = burstDirs[i * 3 + 1] * drag * 0.85 + dt * 0.55;
+              posArr[i * 3 + 2] = burstDirs[i * 3 + 2] * drag * 0.7;
+            }
+          }
+        }
+
+        // ═════════════════════════════════════════════════════════════════════
+        // MODO I: RESTO DE PODERES (Megumin, Kirito Enhance, Tohka, Kotori, Mukuro, Natsumi,
+        // Mio, Saber Excalibur, Pain Shinra Tensei, Luffy Gear 5, Shrine, Bankai, Thunderclap, Arise, Kame)
         // ═════════════════════════════════════════════════════════════════════
         else {
           const isKiritoEnhance = type === 'kirito_enhance';
@@ -2093,6 +2279,9 @@ export const AnimeUltimateVfx = ({
           const isMio = type === 'dal_ain_soph_aur';
           const isTohka = type === 'dal_sandalphon';
           const isMegumin = type === 'explosion' || type === 'megumin_full';
+          const isExcalibur = type === 'fate_excalibur';
+          const isShinra = type === 'naruto_shinra_tensei';
+          const isGear5 = type === 'onepiece_gear5';
 
           if (t < boomT) {
             const p = clamp01(t / boomT);
@@ -2157,20 +2346,28 @@ export const AnimeUltimateVfx = ({
               const by = seeds[i * 4 + 2];
               const spd = seeds[i * 4 + 3];
 
-              if (type === 'arise' || isCamael) {
-                // Arise: sombras ascendiendo; Camael: plumas fénix ascendiendo desde abajo!
-                const a = ba + t * spd * (isCamael ? 1.5 : 0.8);
-                const y = ((by + t * spd * 2.6 + 4.5) % 9.0) - 4.5;
-                posArr[i * 3] = Math.cos(a) * br * 0.85;
+              if (type === 'arise' || isCamael || isExcalibur) {
+                // Arise/Camael/Excalibur: partículas ascendiendo con fuerza desde el suelo hacia el cielo!
+                const a = ba + t * spd * (isCamael || isExcalibur ? 1.6 : 0.8);
+                const y = ((by + t * spd * (isExcalibur ? 3.8 : 2.6) + 4.5) % 9.0) - 4.5;
+                posArr[i * 3] = Math.cos(a) * br * (isExcalibur ? 0.65 : 0.85);
                 posArr[i * 3 + 1] = y;
-                posArr[i * 3 + 2] = Math.sin(a) * br * 0.85 - 0.5;
-              } else if (isKiritoEnhance) {
-                // Kirito Night Sky Blade: absorbe luz de los bordes hacia el centro!
+                posArr[i * 3 + 2] = Math.sin(a) * br * 0.7 - 0.5;
+              } else if (isGear5) {
+                // Gear 5: nubes blancas rebotando al ritmo de los Tambores de la Liberación!
+                const drumPulse = 1 + Math.sin(t * 9.5) * 0.14;
+                const a = ba + t * spd * 1.4;
+                const r = (1.6 + br * 0.75) * drumPulse;
+                posArr[i * 3] = Math.cos(a) * r;
+                posArr[i * 3 + 1] = by * 0.8 + Math.abs(Math.sin(t * 4.8 + i)) * 0.65;
+                posArr[i * 3 + 2] = Math.sin(a) * r * 0.65 - 0.5;
+              } else if (isKiritoEnhance || isShinra) {
+                // Kirito / Pain Shinra Tensei: compresión gravitacional hacia el centro antes del estallido!
                 const cycle = (t * spd * 0.85 + i * 0.011) % 1;
                 const inv = Math.pow(1 - cycle, 1.6);
                 const a = ba + t * spd * 2.2;
                 posArr[i * 3] = Math.cos(a) * br * inv;
-                posArr[i * 3 + 1] = (by * inv) - 0.4 * (1 - inv);
+                posArr[i * 3 + 1] = (by * inv) - (isKiritoEnhance ? 0.4 * (1 - inv) : 0);
                 posArr[i * 3 + 2] = Math.sin(a) * br * inv - 0.4;
               } else if (isMio) {
                 // Mio Ain Soph Aur: pétalos de luz divina expandiéndose serenamente
@@ -2206,8 +2403,8 @@ export const AnimeUltimateVfx = ({
               c.rotation.z += (idx % 2 === 0 ? 1 : -1) * (isMio ? 0.015 : 0.05);
             });
 
-            pillarMat.opacity = Math.max(0, 0.88 - dt * 0.65) * fadeOut;
-            energyPillar.scale.set(2.0 + ex * 4.4, 1, 1);
+            pillarMat.opacity = Math.max(0, (isExcalibur ? 0.98 : 0.88) - dt * (isExcalibur ? 0.18 : 0.65)) * fadeOut;
+            energyPillar.scale.set((isExcalibur ? 2.6 : 2.0) + ex * (isExcalibur ? 5.2 : 4.4), 1, 1);
             orbitMat1.opacity = Math.max(0, 0.65 - dt * 1.2);
             orbitMat2.opacity = Math.max(0, 0.65 - dt * 1.2);
 

@@ -931,7 +931,7 @@ export const AlertsView = ({ socketToken = '', isObsSource = false, isVertical =
                   isConnected || isTwitchOnline ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'
                 }`}
               ></span>
-              <span>25 Poderes Anime & Puntos</span>
+              <span>30 Poderes Anime & Puntos</span>
               <span className="text-[11px] text-rolero-pink">⚡ Probar & Configurar</span>
             </button>
 
@@ -956,7 +956,7 @@ export const AlertsView = ({ socketToken = '', isObsSource = false, isVertical =
               {/* Header + Estado Multiplataforma */}
               <div className="flex items-center justify-between mb-2 pb-1.5 border-b border-rolero-secondary/30 shrink-0">
                 <div>
-                  <span className="font-bold block">Alertas Anime 3D (19) + Puntos (6)</span>
+                  <span className="font-bold block">Alertas Anime 3D (30 Poderes + Puntos)</span>
                   <span className="text-[9px] text-rolero-deep/65">
                     Twitch • YouTube • Facebook • TikTok ({isVertical ? '9:16 Móvil' : '16:9 HD'})
                   </span>
@@ -1006,11 +1006,12 @@ export const AlertsView = ({ socketToken = '', isObsSource = false, isVertical =
                   {/* Filtro rápido por franquicia */}
                   <div className="flex items-center gap-1 flex-wrap shrink-0">
                     {[
-                      { id: 'all', label: 'Todas (19)' },
+                      { id: 'all', label: 'Todas (24)' },
                       { id: 'core', label: '⭐ Core (4)' },
                       { id: 'sao', label: '⚔️ SAO (4)' },
                       { id: 'rimuru', label: '💧 Rimuru (2)' },
                       { id: 'dal', label: '🕰️ Date A Live (9)' },
+                      { id: 'legends', label: '🌟 Leyendas (5)' },
                     ].map((f) => (
                       <button
                         key={f.id}

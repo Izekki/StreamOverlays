@@ -338,6 +338,68 @@ const POWER_THEMES = {
     badgeText: 'text-sky-200',
     subText: 'text-sky-100/95',
   },
+  naruto_shinra_tensei: {
+    vignette: 'radial-gradient(circle at 50% 50%, rgba(168,85,247,0.14) 0%, rgba(49,16,84,0.62) 52%, rgba(10,6,18,0.92) 100%)',
+    speedLines: 'repeating-conic-gradient(from 0deg, rgba(192,132,252,0.28) 0deg 1.5deg, transparent 1.5deg 10deg)',
+    haloBg: 'radial-gradient(circle, rgba(245,243,255,0.82) 0%, rgba(139,92,246,0.68) 46%, rgba(249,115,22,0.28) 72%, transparent 82%)',
+    rimuruGlow: 'drop-shadow(0 0 28px rgba(245,243,255,0.98)) drop-shadow(0 0 58px rgba(139,92,246,0.95))',
+    titleGrad: 'linear-gradient(180deg, #FFFFFF 0%, #E9D5FF 42%, #C084FC 72%, #F97316 100%)',
+    titleFilter: 'drop-shadow(0 0 28px rgba(139,92,246,1)) drop-shadow(0 6px 0px rgba(30,10,56,0.98))',
+    flashBg: 'radial-gradient(circle at 50% 50%, #FFFFFF 0%, #DDD6FE 30%, #7C3AED 64%, #1F2937 100%)',
+    cardBg: 'linear-gradient(135deg, rgba(18,12,32,0.94) 0%, rgba(76,29,149,0.88) 55%, rgba(67,20,7,0.92) 100%)',
+    cardBorder: 'rgba(216,180,254,0.94)',
+    cardShadow: '0 0 46px rgba(139,92,246,0.8), inset 0 0 24px rgba(249,115,22,0.24)',
+    badgeText: 'text-purple-200',
+    subText: 'text-amber-100/95',
+  },
+  aot_titan: {
+    vignette: 'radial-gradient(circle at 50% 25%, rgba(250,204,21,0.16) 0%, rgba(20,83,45,0.52) 55%, rgba(8,18,12,0.88) 100%)',
+    speedLines: 'repeating-conic-gradient(from 0deg, rgba(253,224,71,0.28) 0deg 1.5deg, transparent 1.5deg 10deg)',
+    haloBg: 'radial-gradient(circle, rgba(255,255,255,0.94) 0%, rgba(250,204,21,0.72) 44%, rgba(16,185,129,0.36) 72%, transparent 82%)',
+    rimuruGlow: 'drop-shadow(0 0 30px rgba(254,240,138,1)) drop-shadow(0 0 60px rgba(202,138,4,0.95))',
+    titleGrad: 'linear-gradient(180deg, #FFFFFF 0%, #FEF08A 40%, #FACC15 72%, #10B981 100%)',
+    titleFilter: 'drop-shadow(0 0 28px rgba(250,204,21,1)) drop-shadow(0 6px 0px rgba(6,78,59,0.98))',
+    flashBg: 'radial-gradient(circle at 50% 35%, #FFFFFF 0%, #FEF08A 32%, #F59E0B 66%, #064E3B 100%)',
+    cardBg: 'linear-gradient(135deg, rgba(6,36,24,0.94) 0%, rgba(113,63,18,0.88) 55%, rgba(16,42,28,0.94) 100%)',
+    cardBorder: 'rgba(253,224,71,0.95)',
+    cardShadow: '0 0 48px rgba(250,204,21,0.82), inset 0 0 24px rgba(52,211,153,0.26)',
+    badgeText: 'text-amber-200',
+    subText: 'text-emerald-100/95',
+  },
+  fate_excalibur: {
+    ...BASE_DIVINE_GOLD_THEME,
+    vignette: 'radial-gradient(circle at 50% 75%, rgba(253,224,71,0.20) 0%, rgba(30,58,138,0.52) 55%, rgba(8,14,38,0.88) 100%)',
+    cardBg: 'linear-gradient(135deg, rgba(12,24,64,0.94) 0%, rgba(146,64,14,0.88) 55%, rgba(20,34,76,0.94) 100%)',
+    badgeText: 'text-yellow-200',
+  },
+  onepiece_gear5: {
+    vignette: 'radial-gradient(circle at 50% 50%, rgba(255,255,255,0.18) 0%, rgba(71,85,105,0.44) 55%, rgba(15,23,42,0.82) 100%)',
+    speedLines: 'repeating-conic-gradient(from 0deg, rgba(255,255,255,0.32) 0deg 2deg, transparent 2deg 11deg)',
+    haloBg: 'radial-gradient(circle, rgba(255,255,255,0.98) 0%, rgba(226,232,240,0.72) 46%, rgba(239,68,68,0.25) 72%, transparent 82%)',
+    rimuruGlow: 'drop-shadow(0 0 32px rgba(255,255,255,1)) drop-shadow(0 0 58px rgba(248,113,113,0.85))',
+    titleGrad: 'linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 48%, #E2E8F0 76%, #EF4444 100%)',
+    titleFilter: 'drop-shadow(0 0 28px rgba(255,255,255,1)) drop-shadow(0 6px 0px rgba(30,41,59,0.96))',
+    flashBg: 'radial-gradient(circle at 50% 50%, #FFFFFF 0%, #F8FAFC 40%, #CBD5E1 74%, #EF4444 100%)',
+    cardBg: 'linear-gradient(135deg, rgba(15,23,42,0.92) 0%, rgba(51,65,85,0.88) 55%, rgba(127,29,29,0.88) 100%)',
+    cardBorder: 'rgba(255,255,255,0.96)',
+    cardShadow: '0 0 48px rgba(255,255,255,0.75), inset 0 0 26px rgba(239,68,68,0.24)',
+    badgeText: 'text-white',
+    subText: 'text-slate-100/95',
+  },
+  overlord_fallen_down: {
+    vignette: 'radial-gradient(circle at 50% 20%, rgba(34,211,238,0.20) 0%, rgba(8,51,68,0.62) 52%, rgba(2,12,24,0.94) 100%)',
+    speedLines: 'repeating-conic-gradient(from 0deg, rgba(103,232,249,0.28) 0deg 1.5deg, transparent 1.5deg 10deg)',
+    haloBg: 'radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(34,211,238,0.74) 45%, rgba(2,132,199,0.38) 74%, transparent 84%)',
+    rimuruGlow: 'drop-shadow(0 0 32px rgba(236,254,255,1)) drop-shadow(0 0 64px rgba(6,182,212,0.98))',
+    titleGrad: 'linear-gradient(180deg, #FFFFFF 0%, #CFFAFE 40%, #22D3EE 74%, #0284C7 100%)',
+    titleFilter: 'drop-shadow(0 0 30px rgba(34,211,238,1)) drop-shadow(0 6px 0px rgba(8,51,68,0.98))',
+    flashBg: 'radial-gradient(circle at 50% 30%, #FFFFFF 0%, #CFFAFE 36%, #06B6D4 72%, #083344 100%)',
+    cardBg: 'linear-gradient(135deg, rgba(4,20,34,0.95) 0%, rgba(14,72,94,0.90) 55%, rgba(8,47,73,0.94) 100%)',
+    cardBorder: 'rgba(103,232,249,0.96)',
+    cardShadow: '0 0 50px rgba(6,182,212,0.85), inset 0 0 28px rgba(236,254,255,0.28)',
+    badgeText: 'text-cyan-200',
+    subText: 'text-cyan-50/95',
+  },
 };
 
 const LIGHTNING_BOLTS = [
@@ -493,6 +555,11 @@ export const UltimateAlertOverlay = ({
   const isMetatron = powerId === 'dal_metatron';
   const isZafkiel = powerId === 'dal_zafkiel';
   const isAinSoph = powerId === 'dal_ain_soph_aur';
+  const isShinra = powerId === 'naruto_shinra_tensei';
+  const isTitan = powerId === 'aot_titan';
+  const isExcalibur = powerId === 'fate_excalibur';
+  const isGear5 = powerId === 'onepiece_gear5';
+  const isFallenDown = powerId === 'overlord_fallen_down';
 
   const rimuruMelted = isExplosion && t >= boomT + 1.0;
 
@@ -577,6 +644,25 @@ export const UltimateAlertOverlay = ({
     if (isAinSoph) {
       if (t < 4.5) return { jp: 'アイン・ソフ・オウル…', es: 'AIN SOPH AUR • PRIMER ESPÍRITU' };
       return { jp: '万象聖堂… 咲き誇れ！', es: '¡FLORECE EN TODA LA REALIDAD!' };
+    }
+    if (isShinra) {
+      if (t < 2.6) return { jp: 'ここより…', es: 'DESDE AQUÍ...' };
+      if (t < 6.8) return { jp: '世界に痛みを…', es: 'QUE EL MUNDO CONOZCA EL DOLOR...' };
+      return { jp: '神羅天征！！', es: '¡SHINRA TENSEI!!' };
+    }
+    if (isExcalibur) {
+      if (t < 2.3) return { jp: '約束された勝利の剣…', es: 'ESPADA DE LA VICTORIA PROMETIDA...' };
+      if (t < 4.2) return { jp: 'エクス…', es: 'EX...' };
+      return { jp: 'カリバー！！', es: '¡CALIBUR!!' };
+    }
+    if (isGear5) {
+      if (t < 6.3) return { jp: 'ドンドットッタ…！', es: '¡SUENAN LOS TAMBORES DE LA LIBERACIÓN!' };
+      return { jp: 'ギア… フィフス！！', es: '¡GEAR FIFTH!!' };
+    }
+    if (isFallenDown) {
+      if (t < 3.0) return { jp: 'さて、行くか…', es: 'BIEN, COMENCEMOS...' };
+      if (t < 5.6) return { jp: '超位魔法…', es: 'MAGIA DE SÚPER NIVEL...' };
+      return { jp: 'フォールン・ダウン！！', es: '¡FALLEN DOWN!!' };
     }
     return { jp: power.chantJp, es: power.chantEs };
   };
@@ -756,6 +842,87 @@ export const UltimateAlertOverlay = ({
                 strokeLinecap="round"
               />
             </g>
+          </svg>
+        )}
+
+        {/* CAPA 2.5C2: RELÁMPAGO COLOSAL DESDE EL CIELO (Attack on Titan — Transformación Titán) */}
+        {isTitan && hasDetonated && dt < 2.4 && (
+          <svg
+            viewBox={isVertical ? '0 0 1080 1920' : '0 0 1920 1080'}
+            preserveAspectRatio="xMidYMid slice"
+            className="absolute inset-0 w-full h-full z-20 pointer-events-none"
+          >
+            <g opacity={Math.max(0, 1 - dt / 2.4) * overallFadeOut}>
+              <path
+                d={
+                  isVertical
+                    ? 'M 540,0 L 495,320 L 585,540 L 505,860 L 560,1040 L 520,1480 L 540,1920'
+                    : 'M 960,0 L 905,210 L 1015,380 L 920,560 L 995,740 L 940,940 L 960,1080'
+                }
+                fill="none"
+                stroke="#10B981"
+                strokeWidth="92"
+                strokeLinejoin="round"
+                style={{ filter: 'blur(26px)' }}
+              />
+              <path
+                d={
+                  isVertical
+                    ? 'M 540,0 L 495,320 L 585,540 L 505,860 L 560,1040 L 520,1480 L 540,1920'
+                    : 'M 960,0 L 905,210 L 1015,380 L 920,560 L 995,740 L 940,940 L 960,1080'
+                }
+                fill="none"
+                stroke="#FACC15"
+                strokeWidth="44"
+                strokeLinejoin="round"
+                style={{ filter: 'blur(8px)' }}
+              />
+              <path
+                d={
+                  isVertical
+                    ? 'M 540,0 L 495,320 L 585,540 L 505,860 L 560,1040 L 520,1480 L 540,1920'
+                    : 'M 960,0 L 905,210 L 1015,380 L 920,560 L 995,740 L 940,940 L 960,1080'
+                }
+                fill="none"
+                stroke="#FFFFFF"
+                strokeWidth="16"
+                strokeLinejoin="round"
+              />
+            </g>
+          </svg>
+        )}
+
+        {/* CAPA 2.5C3: RELÁMPAGOS DE HAKI DEL CONQUISTADOR (One Piece — Gear 5) */}
+        {isGear5 && hasDetonated && dt < 2.2 && (
+          <svg
+            viewBox="0 0 1920 1080"
+            preserveAspectRatio="none"
+            className="absolute inset-0 w-full h-full z-20 pointer-events-none"
+          >
+            {LIGHTNING_BOLTS.slice(0, 4).map((d, idx) => {
+              const ldt = dt - idx * 0.14;
+              if (ldt < 0 || ldt > 0.65) return null;
+              const op = Math.sin((ldt / 0.65) * Math.PI);
+              return (
+                <g key={idx} opacity={op}>
+                  <path
+                    d={d}
+                    fill="none"
+                    stroke="#DC2626"
+                    strokeWidth="26"
+                    strokeLinejoin="round"
+                    style={{ filter: 'blur(9px)' }}
+                  />
+                  <path
+                    d={d}
+                    fill="none"
+                    stroke="#FFFFFF"
+                    strokeWidth="9"
+                    strokeLinejoin="round"
+                  />
+                </g>
+              );
+            })}
           </svg>
         )}
 
