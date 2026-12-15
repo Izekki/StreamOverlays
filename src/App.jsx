@@ -10,6 +10,7 @@ import { WebcamFrameView } from './components/overlays/WebcamFrameView';
 import { VtuberStudioView } from './components/vtuber/VtuberStudioView';
 import { Wordmark } from './components/base/Wordmark';
 import { exportElementToPng, exportElementToGif, exportAllScenesZip } from './utils/exportUtils';
+import { loadSystemConfig, encodeConfigForUrl } from './config/animePowers';
 
 export default function App() {
   const [aspect, setAspect] = useState(() => {
@@ -140,7 +141,12 @@ export default function App() {
   const getSceneUrl = (sceneName, targetAspect = aspect) => {
     const baseUrl = window.location.origin + window.location.pathname;
     const aspectParam = targetAspect === 'vertical' ? '&aspect=vertical' : '';
-    return `${baseUrl}?scene=${sceneName}${aspectParam}&obs=true&bg=transparent`;
+    let extraParams = '';
+    if (sceneName === 'alerts') {
+      const encoded = encodeConfigForUrl(loadSystemConfig());
+      if (encoded) extraParams = `&cfg=${encodeURIComponent(encoded)}`;
+    }
+    return `${baseUrl}?scene=${sceneName}${aspectParam}&obs=true&bg=transparent${extraParams}`;
   };
 
   const handleCopyUrl = (sceneName, targetAspect = aspect) => {
@@ -263,7 +269,7 @@ export default function App() {
     { id: 'gameplay', name: 'Gameplay Overlay', desc: 'Juego 16:9 + Webcam 16:9 + Chat', descVert: 'Stack: Cam 16:9 + Juego 16:9 + Chat TikTok' },
     { id: 'vtuber', name: 'VTuber Studio 2D', desc: 'Avatar reactivo al micrófono con lip-sync', descVert: 'VTuber 2D reactivo en vivo' },
     { id: 'overlaycam', name: 'Overlay de Cámara', desc: 'Marco 16:9 para colocar sobre webcam', descVert: 'Marco para cámara vertical' },
-    { id: 'alerts', name: 'Alertas Live', desc: 'Capa transparente: salta sobre el stream', descVert: 'Notificaciones emergentes adaptadas a 9:16' },
+    { id: 'alerts', name: 'Alertas Live', desc: '10 Poderes Anime 3D + Twitch/YT/FB/TikTok', descVert: '10 Poderes Anime 3D adaptados a 9:16 móvil' },
     { id: 'brb', name: 'Be Right Back', desc: 'Pantalla de receso (ちょっと休憩)', descVert: 'Pausa vertical para celular' },
     { id: 'ending', name: 'Ending Stream', desc: 'Cierre de stream (THANK YOU / またね！)', descVert: 'Agradecimiento final en 9:16' },
     { id: 'intermission', name: 'Intermission', desc: 'Pausa corta (インターバル)', descVert: 'Pausa corta adaptada a TikTok' },
